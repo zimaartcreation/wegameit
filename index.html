@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Lost Drum</title>
+<style>
+body{font-family:Georgia,serif;background:#1b1a17;color:#f1e9d8;max-width:560px;margin:auto;padding:20px;line-height:1.5}
+button{display:block;width:100%;font-size:18px;padding:14px;margin:8px 0;text-align:left}
+#bag{color:#d9b45b}
+</style>
+</head>
+<body>
+<h1>The Lost Drum</h1>
+<p id="bag"></p>
+<p id="text"></p>
+<div id="choices"></div>
+<script>
+// Each scene: text, then choices.
+// A choice can "give" an item or "need" one before it appears.
+const scenes = {
+  village: { text: "Your village's royal drum is missing. The festival starts at sunset.", choices: [
+    { label: "Walk into the forest", to: "forest" },
+    { label: "Visit the old weaver", to: "weaver" } ] },
+  weaver: { text: "The weaver smiles. 'The forest is dark. Take what you need.'", choices: [
+    { label: "Take the lantern", to: "village", give: "lantern" },
+    { label: "Go back", to: "village" } ] },
+  forest: { text: "The path splits. You hear water on one side and see a cave on the other.", choices: [
+    { label: "Follow the water", to: "river" },
+    { label: "Enter the cave", to: "cave" },
+    { label: "Return to the village", to: "village" } ] },
+  river: { text: "A hungry parrot watches you from a mango tree.", choices: [
+    { label: "Pick a mango", to: "river", give: "mango" },
+    { label: "Offer the parrot a mango", to: "parrot", need: "mango" },
+    { label: "Go back", to: "forest" } ] },
+  parrot: { text: "'Thank you!' says the parrot. 'The cave guardian loves a song. Sing about the rain.'", choices: [
+    { label: "Remember the song", to: "forest", give: "rain song" } ] },
+  cave: { text: "It is very dark inside.", choices: [
+    { label: "Light the lantern", to: "guardian", need: "lantern" },
+    { label: "Walk on in the dark", to: "fall" },
+    { label: "Go back", to: "forest" } ] },
+  guardian: { text: "A giant tortoise sits on the royal drum.", choices: [
+    { label: "Sing the rain song", to: "win", need: "rain song" },
+    { label: "Grab the drum", to: "caught" },
+    { label: "Slip away", to: "forest" } ] },
+  fall: { text: "You fall into a pit. The adventure ends here.", choices: [] },
+  caught: { text: "The tortoise snaps awake and chases you home with no drum.", choices: [] },
+  win: { text: "The tortoise sways to your song and rolls the drum to you. The festival is saved. You win!", choices: [] }
+};
+
+let bag = new Set();
+
+function show(name) {
+  const scene = scenes[name];
+  document.getElementById('text').textContent = scene.text;
+  document.getElementById('bag').textContent = 'Bag: ' + ([...bag].join(', ') || 'empty');
+  const box = document.getElementById('choices');
+  box.innerHTML = '';
+  const choices = scene.choices.length ? scene.choices : [{ label: 'Play again', to: 'village', reset: true }];
+  choices.filter(c => !c.need || bag.has(c.need)).forEach(c => {
+    const b = document.createElement('button');
+    b.textContent = c.label;
+    b.onclick = () => {
+      if (c.reset) bag = new Set();
+      if (c.give) bag.add(c.give);
+      show(c.to);
+    };
+    box.appendChild(b);
+  });
+}
+show('village');
+</script>
+</body>
+</html>
