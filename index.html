@@ -1,12 +1,10 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport"
-      content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Highway Racer - Stage Racing</title>
+<title>Peniel Weekend School Game Puzzle</title>
 
 <style>
 * {
@@ -15,495 +13,862 @@
 
 body {
   margin: 0;
-  background: #101820;
-  color: white;
   font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #fff7ed, #dbeafe);
+  color: #172554;
   text-align: center;
-  user-select: none;
 }
 
-h1 {
-  color: #facc15;
-  margin: 12px 0 5px;
+header {
+  background: linear-gradient(90deg, #7c3aed, #2563eb);
+  color: white;
+  padding: 18px 10px;
 }
 
-#gameBox {
-  width: min(100%, 500px);
-  margin: auto;
-  padding: 8px;
+header h1 {
+  margin: 5px;
+  font-size: clamp(22px, 5vw, 34px);
 }
 
-#hud {
-  display: flex;
-  justify-content: space-around;
-  flex-wrap: wrap;
-  gap: 8px;
-  padding: 10px;
-  background: #263445;
-  border-radius: 10px;
+header p {
+  margin: 5px;
   font-weight: bold;
 }
 
-canvas {
+.container {
+  max-width: 850px;
+  margin: auto;
+  padding: 12px;
+}
+
+.panel {
+  background: white;
+  padding: 15px;
+  border-radius: 18px;
+  box-shadow: 0 5px 18px #00000015;
+  margin-bottom: 12px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.stat {
+  background: #eff6ff;
+  border-radius: 12px;
+  padding: 10px 4px;
+  font-weight: bold;
+}
+
+.stat span {
   display: block;
-  width: 100%;
-  height: auto;
-  background: #333;
-  border: 3px solid #64748b;
-  border-radius: 10px;
-  margin-top: 8px;
+  color: #7c3aed;
+  font-size: 20px;
+  margin-top: 5px;
+}
+
+#levelTitle {
+  color: #7c3aed;
+  font-size: 23px;
+  margin: 10px;
+}
+
+#instructions {
+  line-height: 1.5;
+}
+
+#board {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 9px;
+  max-width: 620px;
+  margin: 15px auto;
+}
+
+.card {
+  min-width: 0;
+  aspect-ratio: 1 / 1;
+  border: 3px solid #c4b5fd;
+  border-radius: 15px;
+  background: linear-gradient(145deg, #8b5cf6, #4f46e5);
+  color: white;
+  font-size: clamp(23px, 6vw, 45px);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  box-shadow: 0 4px 0 #4338ca;
+  transition: transform 0.15s;
+  padding: 3px;
+}
+
+.card:active {
+  transform: scale(0.94);
+}
+
+.card .fruitName {
+  font-size: clamp(9px, 2.5vw, 13px);
+  font-weight: bold;
+  margin-top: 3px;
+}
+
+.card.hidden {
+  background: linear-gradient(145deg, #8b5cf6, #4f46e5);
+}
+
+.card.hidden::after {
+  content: "🍎";
+  opacity: 0.85;
+}
+
+.card.open,
+.card.matched {
+  background: #fef3c7;
+  border-color: #f59e0b;
+  color: #172554;
+  box-shadow: 0 4px 0 #d97706;
+}
+
+.card.matched {
+  background: #dcfce7;
+  border-color: #22c55e;
+  box-shadow: 0 4px 0 #15803d;
+  cursor: default;
+}
+
+.card:disabled {
+  opacity: 1;
+}
+
+button.action {
+  border: none;
+  border-radius: 12px;
+  padding: 13px 20px;
+  margin: 5px;
+  background: #7c3aed;
+  color: white;
+  font-weight: bold;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+button.action.green {
+  background: #16a34a;
+}
+
+button.action.orange {
+  background: #ea580c;
+}
+
+button.action:disabled {
+  opacity: 0.5;
 }
 
 #message {
-  min-height: 25px;
-  color: #facc15;
+  min-height: 28px;
   font-weight: bold;
-  margin: 8px;
+  color: #7c3aed;
+  margin: 10px;
 }
 
-#controls {
-  display: flex;
-  justify-content: center;
-  gap: 25px;
-  margin: 10px 0;
+#progress {
+  height: 13px;
+  background: #e5e7eb;
+  border-radius: 20px;
+  overflow: hidden;
+  margin: 12px 0;
 }
 
-.control {
-  width: 100px;
-  height: 60px;
-  font-size: 28px;
+#progressBar {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, #22c55e, #84cc16);
+  transition: width 0.3s;
+}
+
+#soundButton {
+  background: #0f172a;
+}
+
+footer {
+  padding: 15px;
   font-weight: bold;
-  background: #334155;
-  color: white;
-  border: 2px solid #94a3b8;
-  border-radius: 15px;
-  touch-action: none;
+  color: #475569;
 }
 
-.control:active {
-  background: #facc15;
-  color: black;
-}
+@media (max-width: 420px) {
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
 
-#startButton {
-  background: #16a34a;
-  color: white;
-  font-size: 18px;
-  font-weight: bold;
-  padding: 13px 25px;
-  border: none;
-  border-radius: 10px;
-  margin: 5px;
+  #board {
+    gap: 6px;
+  }
+
+  .card {
+    border-radius: 10px;
+  }
 }
 </style>
 </head>
 
 <body>
 
-<h1>🏁 HIGHWAY RACER</h1>
+<header>
+  <h1>🍓 Peniel Weekend School</h1>
+  <p>GAME PUZZLE 🍍</p>
+  <p>Learn Fruits • Think Fast • Have Fun!</p>
+</header>
 
-<div id="gameBox">
+<div class="container">
 
-  <div id="hud">
-    <span>Stage: <span id="stage">1</span></span>
-    <span>Score: <span id="score">0</span></span>
-    <span>Speed: <span id="speed">0</span></span>
+  <div class="panel">
+
+    <div class="stats">
+      <div class="stat">
+        LEVEL
+        <span id="level">1 / 10</span>
+      </div>
+
+      <div class="stat">
+        TIME
+        <span id="time">60</span>
+      </div>
+
+      <div class="stat">
+        SCORE
+        <span id="score">0</span>
+      </div>
+
+      <div class="stat">
+        MATCHES
+        <span id="matches">0</span>
+      </div>
+    </div>
+
+    <h2 id="levelTitle">Level 1: Fruit Beginner</h2>
+
+    <p id="instructions">
+      Find and match two identical fruits.
+      Remember where each fruit is hidden!
+    </p>
+
+    <div id="progress">
+      <div id="progressBar"></div>
+    </div>
+
+    <button class="action green" id="startButton">
+      START GAME
+    </button>
+
+    <button class="action" id="soundButton">
+      🔊 Sound ON
+    </button>
+
+    <p id="message">
+      Press START GAME to begin.
+    </p>
+
+    <div id="board"></div>
+
+    <button class="action orange" id="nextButton" hidden>
+      NEXT LEVEL ➜
+    </button>
+
+    <button class="action green" id="restartButton">
+      RESTART
+    </button>
+
   </div>
 
-  <canvas id="game" width="400" height="600"></canvas>
-
-  <div id="message">
-    Complete each stage to become a racing champion!
-  </div>
-
-  <button id="startButton">START RACE</button>
-
-  <div id="controls">
-    <button class="control" id="left">⬅</button>
-    <button class="control" id="right">➡</button>
-  </div>
-
-  <p>Use the arrow buttons or keyboard arrows to drive.</p>
 </div>
 
+<footer>
+  PENIEL WEEKEND SCHOOL
+  <br>
+  Education • Fun • Excellence
+</footer>
+
 <script>
-const canvas = document.getElementById("game");
-const ctx = canvas.getContext("2d");
+/* --------------------------------
+   FRUIT COLLECTION
+-------------------------------- */
 
-const stageText = document.getElementById("stage");
-const scoreText = document.getElementById("score");
-const speedText = document.getElementById("speed");
-const message = document.getElementById("message");
-const startButton = document.getElementById("startButton");
-
-const W = canvas.width;
-const H = canvas.height;
-
-const road = {
-  x: 65,
-  width: 270
-};
-
-const player = {
-  x: W / 2 - 22,
-  y: H - 120,
-  width: 44,
-  height: 80,
-  color: "#ef4444"
-};
-
-const stageGoals = [0, 500, 1200, 2100, 3300];
-
-let enemies = [];
-let score = 0;
-let stage = 1;
-let roadLines = 0;
-let speed = 4;
-let spawnTimer = 0;
-let running = false;
-let gameOver = false;
-let stageBanner = 0;
-
-let leftPressed = false;
-let rightPressed = false;
-
-const enemyColors = [
-  "#2563eb",
-  "#f97316",
-  "#a855f7",
-  "#14b8a6",
-  "#eab308"
+const fruits = [
+  { emoji: "🍎", name: "Apple" },
+  { emoji: "🍌", name: "Banana" },
+  { emoji: "🍇", name: "Grapes" },
+  { emoji: "🍊", name: "Orange" },
+  { emoji: "🍍", name: "Pineapple" },
+  { emoji: "🍉", name: "Watermelon" },
+  { emoji: "🥭", name: "Mango" },
+  { emoji: "🍓", name: "Strawberry" },
+  { emoji: "🍒", name: "Cherry" },
+  { emoji: "🥝", name: "Kiwi" },
+  { emoji: "🍑", name: "Peach" },
+  { emoji: "🍐", name: "Pear" },
+  { emoji: "🍋", name: "Lemon" },
+  { emoji: "🥥", name: "Coconut" },
+  { emoji: "🫐", name: "Blueberry" },
+  { emoji: "🍈", name: "Melon" },
+  { emoji: "🍏", name: "Green Apple" },
+  { emoji: "🍅", name: "Tomato" }
 ];
 
-function drawRoad() {
-  // Grass
-  ctx.fillStyle = "#166534";
-  ctx.fillRect(0, 0, W, H);
+/* --------------------------------
+   LEVEL SETTINGS
+-------------------------------- */
 
-  // Road
-  ctx.fillStyle = "#374151";
-  ctx.fillRect(road.x, 0, road.width, H);
+const levels = [
+  { pairs: 3, time: 60, name: "Fruit Beginner" },
+  { pairs: 4, time: 55, name: "Fruit Explorer" },
+  { pairs: 5, time: 50, name: "Fruit Detective" },
+  { pairs: 6, time: 48, name: "Fruit Genius" },
+  { pairs: 7, time: 45, name: "Fruit Master" },
+  { pairs: 8, time: 42, name: "Fruit Champion" },
+  { pairs: 9, time: 40, name: "Fruit Expert" },
+  { pairs: 10, time: 38, name: "Fruit Professor" },
+  { pairs: 11, time: 35, name: "Fruit Legend" },
+  { pairs: 12, time: 32, name: "Fruit Grandmaster" }
+];
 
-  // Road edges
-  ctx.fillStyle = "#f8fafc";
-  ctx.fillRect(road.x + 8, 0, 5, H);
-  ctx.fillRect(road.x + road.width - 13, 0, 5, H);
+/* --------------------------------
+   GAME VARIABLES
+-------------------------------- */
 
-  // Moving lane markings
-  ctx.fillStyle = "#facc15";
+const board = document.getElementById("board");
+const levelText = document.getElementById("level");
+const timeText = document.getElementById("time");
+const scoreText = document.getElementById("score");
+const matchesText = document.getElementById("matches");
+const message = document.getElementById("message");
+const levelTitle = document.getElementById("levelTitle");
+const instructions = document.getElementById("instructions");
+const progressBar = document.getElementById("progressBar");
+const startButton = document.getElementById("startButton");
+const nextButton = document.getElementById("nextButton");
+const restartButton = document.getElementById("restartButton");
+const soundButton = document.getElementById("soundButton");
 
-  for (let y = -60; y < H; y += 100) {
-    ctx.fillRect(
-      road.x + road.width / 3,
-      y + roadLines,
-      5,
-      50
-    );
+let currentLevel = 0;
+let score = 0;
+let matches = 0;
+let timeLeft = 60;
+let cards = [];
+let firstCard = null;
+let secondCard = null;
+let lockBoard = false;
+let gameRunning = false;
+let timer = null;
+let soundEnabled = true;
 
-    ctx.fillRect(
-      road.x + (road.width * 2) / 3,
-      y + roadLines,
-      5,
-      50
-    );
-  }
+/* --------------------------------
+   SOUND SYSTEM
+   Generated in the browser
+-------------------------------- */
 
-  roadLines += speed;
+let audioContext = null;
+let musicTimer = null;
+let musicStep = 0;
 
-  if (roadLines >= 100) {
-    roadLines = 0;
-  }
-}
+function getAudio() {
+  if (!audioContext) {
+    const AudioContextClass =
+      window.AudioContext ||
+      window.webkitAudioContext;
 
-function drawCar(x, y, color) {
-  // Car body
-  ctx.fillStyle = color;
-  ctx.fillRect(x, y + 12, 44, 60);
-
-  // Front and rear bumpers
-  ctx.fillStyle = "#111827";
-  ctx.fillRect(x + 4, y + 5, 36, 10);
-  ctx.fillRect(x + 4, y + 70, 36, 8);
-
-  // Windows
-  ctx.fillStyle = "#bae6fd";
-  ctx.fillRect(x + 8, y + 18, 28, 18);
-  ctx.fillRect(x + 8, y + 43, 28, 17);
-
-  // Wheels
-  ctx.fillStyle = "#020617";
-  ctx.fillRect(x - 5, y + 18, 7, 18);
-  ctx.fillRect(x + 42, y + 18, 7, 18);
-  ctx.fillRect(x - 5, y + 52, 7, 18);
-  ctx.fillRect(x + 42, y + 52, 7, 18);
-
-  // Headlights
-  ctx.fillStyle = "#fef08a";
-  ctx.fillRect(x + 5, y + 5, 8, 5);
-  ctx.fillRect(x + 31, y + 5, 8, 5);
-}
-
-function spawnEnemy() {
-  const laneWidth = road.width / 3;
-
-  const lane = Math.floor(Math.random() * 3);
-
-  const x =
-    road.x +
-    lane * laneWidth +
-    laneWidth / 2 -
-    22;
-
-  enemies.push({
-    x: x,
-    y: -100,
-    width: 44,
-    height: 80,
-    color:
-      enemyColors[
-        Math.floor(Math.random() * enemyColors.length)
-      ]
-  });
-}
-
-function drawEnemies() {
-  enemies.forEach(enemy => {
-    drawCar(enemy.x, enemy.y, enemy.color);
-  });
-}
-
-function updateEnemies() {
-  enemies.forEach(enemy => {
-    enemy.y += speed;
-
-    if (enemy.y > H) {
-      score += 100;
-    }
-  });
-
-  enemies = enemies.filter(enemy => enemy.y < H + 100);
-}
-
-function collision(a, b) {
-  return (
-    a.x + 5 < b.x + b.width - 5 &&
-    a.x + a.width - 5 > b.x + 5 &&
-    a.y + 10 < b.y + b.height - 10 &&
-    a.y + a.height - 10 > b.y + 10
-  );
-}
-
-function checkCollision() {
-  for (const enemy of enemies) {
-    if (collision(player, enemy)) {
-      endGame();
-      return;
+    if (AudioContextClass) {
+      audioContext = new AudioContextClass();
     }
   }
+
+  if (audioContext &&
+      audioContext.state === "suspended") {
+    audioContext.resume();
+  }
+
+  return audioContext;
 }
 
-function updateStage() {
-  let newStage = 1;
+function tone(frequency, duration, type, volume) {
+  if (!soundEnabled) return;
 
-  if (score >= stageGoals[4]) {
-    newStage = 5;
-  } else if (score >= stageGoals[3]) {
-    newStage = 4;
-  } else if (score >= stageGoals[2]) {
-    newStage = 3;
-  } else if (score >= stageGoals[1]) {
-    newStage = 2;
-  }
+  const audio = getAudio();
+  if (!audio) return;
 
-  if (newStage > stage) {
-    stage = newStage;
-    stageBanner = 150;
+  const oscillator = audio.createOscillator();
+  const gain = audio.createGain();
 
-    message.textContent =
-      "🏆 Welcome to Stage " + stage + "!";
+  oscillator.type = type || "sine";
+  oscillator.frequency.value = frequency;
 
-    speed += 1.2;
-  }
-
-  stageText.textContent = stage;
-}
-
-function drawStageBanner() {
-  if (stageBanner > 0) {
-    ctx.fillStyle = "rgba(0,0,0,0.75)";
-    ctx.fillRect(35, 240, 330, 100);
-
-    ctx.fillStyle = "#facc15";
-    ctx.font = "bold 30px Arial";
-    ctx.textAlign = "center";
-
-    ctx.fillText(
-      "STAGE " + stage,
-      W / 2,
-      285
-    );
-
-    ctx.font = "18px Arial";
-    ctx.fillText(
-      "Race faster!",
-      W / 2,
-      315
-    );
-
-    stageBanner--;
-  }
-}
-
-function update() {
-  if (!running) return;
-
-  // Steering
-  if (leftPressed) {
-    player.x -= 6;
-  }
-
-  if (rightPressed) {
-    player.x += 6;
-  }
-
-  // Keep player on the road
-  player.x = Math.max(
-    road.x + 15,
-    Math.min(
-      road.x + road.width - player.width - 15,
-      player.x
-    )
+  gain.gain.setValueAtTime(
+    volume || 0.08,
+    audio.currentTime
   );
 
-  spawnTimer++;
-
-  const spawnRate = Math.max(
-    25,
-    75 - stage * 10
+  gain.gain.exponentialRampToValueAtTime(
+    0.001,
+    audio.currentTime + duration
   );
 
-  if (spawnTimer > spawnRate) {
-    spawnEnemy();
-    spawnTimer = 0;
+  oscillator.connect(gain);
+  gain.connect(audio.destination);
+
+  oscillator.start();
+  oscillator.stop(audio.currentTime + duration);
+}
+
+/* Background gaming soundtrack */
+
+function startMusic() {
+  stopMusic();
+
+  if (!soundEnabled) return;
+
+  const melody = [
+    523, 659, 784, 659,
+    587, 698, 880, 698,
+    523, 659, 784, 988,
+    880, 784, 659, 587
+  ];
+
+  musicTimer = setInterval(() => {
+    if (!gameRunning || !soundEnabled) return;
+
+    const note = melody[musicStep % melody.length];
+
+    tone(note, 0.18, "triangle", 0.025);
+
+    if (musicStep % 4 === 0) {
+      tone(note / 2, 0.35, "sine", 0.018);
+    }
+
+    musicStep++;
+  }, 280);
+}
+
+function stopMusic() {
+  if (musicTimer) {
+    clearInterval(musicTimer);
+    musicTimer = null;
+  }
+}
+
+/* Applause sound for winning */
+
+function applause() {
+  if (!soundEnabled) return;
+
+  for (let i = 0; i < 18; i++) {
+    setTimeout(() => {
+      tone(
+        500 + Math.random() * 1300,
+        0.08,
+        "square",
+        0.035
+      );
+    }, i * 65);
   }
 
-  updateEnemies();
-  checkCollision();
+  tone(660, 0.25, "triangle", 0.08);
+  setTimeout(() => tone(880, 0.35, "triangle", 0.08), 180);
+}
 
-  score += 1;
-  speedText.textContent = Math.round(speed);
+/* Wooo sound for losing */
+
+function wooSound() {
+  if (!soundEnabled) return;
+
+  tone(450, 0.3, "sawtooth", 0.07);
+
+  setTimeout(() => {
+    tone(350, 0.35, "sawtooth", 0.07);
+  }, 250);
+
+  setTimeout(() => {
+    tone(220, 0.5, "sawtooth", 0.06);
+  }, 550);
+}
+
+/* Match sound */
+
+function matchSound() {
+  tone(700, 0.12, "sine", 0.05);
+  setTimeout(() => tone(950, 0.15, "sine", 0.05), 100);
+}
+
+/* --------------------------------
+   CREATE LEVEL
+-------------------------------- */
+
+function createLevel() {
+  clearInterval(timer);
+  stopMusic();
+
+  const settings = levels[currentLevel];
+
+  matches = 0;
+  firstCard = null;
+  secondCard = null;
+  lockBoard = false;
+  gameRunning = false;
+  timeLeft = settings.time;
+
+  levelText.textContent =
+    (currentLevel + 1) + " / 10";
+
+  timeText.textContent = timeLeft;
   scoreText.textContent = score;
+  matchesText.textContent =
+    "0 / " + settings.pairs;
 
-  updateStage();
-}
+  levelTitle.textContent =
+    "Level " + (currentLevel + 1) +
+    ": " + settings.name;
 
-function draw() {
-  drawRoad();
-  drawEnemies();
-  drawCar(player.x, player.y, player.color);
-  drawStageBanner();
-}
+  instructions.textContent =
+    "Match " + settings.pairs +
+    " pairs of fruits before time runs out!";
 
-function gameLoop() {
-  update();
-  draw();
-  requestAnimationFrame(gameLoop);
-}
-
-function startGame() {
-  score = 0;
-  stage = 1;
-  speed = 4;
-  spawnTimer = 0;
-  enemies = [];
-  roadLines = 0;
-  stageBanner = 0;
-
-  player.x = W / 2 - 22;
-
-  running = true;
-  gameOver = false;
-
-  stageText.textContent = "1";
-  scoreText.textContent = "0";
-  speedText.textContent = "4";
-
-  message.textContent = "Race started! Avoid the traffic.";
-  startButton.textContent = "RESTART RACE";
-}
-
-function endGame() {
-  running = false;
-  gameOver = true;
+  progressBar.style.width = "0%";
 
   message.textContent =
-    "💥 CRASH! Final score: " + score;
+    "Press START GAME when you are ready.";
 
-  startButton.textContent = "RACE AGAIN";
+  nextButton.hidden = true;
+  startButton.hidden = false;
+
+  board.innerHTML = "";
+
+  const selectedFruits = fruits.slice(
+    0,
+    settings.pairs
+  );
+
+  cards = [];
+
+  selectedFruits.forEach((fruit, index) => {
+    cards.push({
+      id: index,
+      fruit: fruit
+    });
+
+    cards.push({
+      id: index,
+      fruit: fruit
+    });
+  });
+
+  // Shuffle cards
+  cards.sort(() => Math.random() - 0.5);
+
+  // Increase columns on difficult levels
+  let columns = 4;
+
+  if (settings.pairs >= 7) columns = 5;
+  if (settings.pairs >= 10) columns = 6;
+
+  board.style.gridTemplateColumns =
+    "repeat(" + columns + ", 1fr)";
+
+  cards.forEach((cardData, index) => {
+    const card = document.createElement("button");
+
+    card.className = "card hidden";
+    card.dataset.id = cardData.id;
+    card.dataset.index = index;
+    card.setAttribute("aria-label", "Hidden fruit");
+
+    card.innerHTML = `
+      <span class="fruitEmoji"></span>
+      <span class="fruitName"></span>
+    `;
+
+    card.addEventListener("click", () => {
+      flipCard(card, cardData);
+    });
+
+    board.appendChild(card);
+  });
 }
 
-function setupControl(button, direction) {
-  button.addEventListener("pointerdown", event => {
-    event.preventDefault();
+/* --------------------------------
+   START GAME
+-------------------------------- */
 
-    if (direction === "left") {
-      leftPressed = true;
-    } else {
-      rightPressed = true;
+function startGame() {
+  getAudio();
+
+  if (gameRunning) return;
+
+  gameRunning = true;
+  startButton.hidden = true;
+
+  message.textContent =
+    "Game started! Find the matching fruits.";
+
+  startMusic();
+
+  timer = setInterval(() => {
+    if (!gameRunning) return;
+
+    timeLeft--;
+    timeText.textContent = timeLeft;
+
+    if (timeLeft <= 0) {
+      loseLevel();
     }
-  });
-
-  button.addEventListener("pointerup", () => {
-    leftPressed = false;
-    rightPressed = false;
-  });
-
-  button.addEventListener("pointerleave", () => {
-    leftPressed = false;
-    rightPressed = false;
-  });
-
-  button.addEventListener("pointercancel", () => {
-    leftPressed = false;
-    rightPressed = false;
-  });
+  }, 1000);
 }
 
-setupControl(
-  document.getElementById("left"),
-  "left"
-);
+/* --------------------------------
+   FLIP CARD
+-------------------------------- */
 
-setupControl(
-  document.getElementById("right"),
-  "right"
-);
+function flipCard(card, data) {
+  if (!gameRunning) return;
+  if (lockBoard) return;
+  if (card.classList.contains("matched")) return;
+  if (card === firstCard) return;
 
-document.addEventListener("keydown", event => {
-  if (event.key === "ArrowLeft") {
-    leftPressed = true;
+  card.classList.remove("hidden");
+  card.classList.add("open");
+
+  card.querySelector(".fruitEmoji").textContent =
+    data.fruit.emoji;
+
+  card.querySelector(".fruitName").textContent =
+    data.fruit.name;
+
+  card.setAttribute(
+    "aria-label",
+    data.fruit.name
+  );
+
+  if (!firstCard) {
+    firstCard = card;
+    return;
   }
 
-  if (event.key === "ArrowRight") {
-    rightPressed = true;
+  secondCard = card;
+  lockBoard = true;
+
+  checkMatch();
+}
+
+/* --------------------------------
+   CHECK MATCH
+-------------------------------- */
+
+function checkMatch() {
+  const isMatch =
+    firstCard.dataset.id ===
+    secondCard.dataset.id;
+
+  if (isMatch) {
+    firstCard.classList.remove("open");
+    secondCard.classList.remove("open");
+
+    firstCard.classList.add("matched");
+    secondCard.classList.add("matched");
+
+    firstCard.disabled = true;
+    secondCard.disabled = true;
+
+    matches++;
+
+    const settings = levels[currentLevel];
+
+    matchesText.textContent =
+      matches + " / " + settings.pairs;
+
+    score += 100;
+    scoreText.textContent = score;
+
+    progressBar.style.width =
+      (matches / settings.pairs * 100) + "%";
+
+    message.textContent =
+      "Excellent! You matched " +
+      firstCard.querySelector(".fruitName").textContent +
+      "!";
+
+    matchSound();
+
+    resetTurn();
+
+    if (matches === settings.pairs) {
+      winLevel();
+    }
+
+  } else {
+    message.textContent =
+      "Not a match! Try again.";
+
+    setTimeout(() => {
+      firstCard.classList.remove("open");
+      secondCard.classList.remove("open");
+
+      firstCard.classList.add("hidden");
+      secondCard.classList.add("hidden");
+
+      firstCard.querySelector(".fruitEmoji").textContent = "";
+      secondCard.querySelector(".fruitEmoji").textContent = "";
+
+      firstCard.querySelector(".fruitName").textContent = "";
+      secondCard.querySelector(".fruitName").textContent = "";
+
+      firstCard.setAttribute("aria-label", "Hidden fruit");
+      secondCard.setAttribute("aria-label", "Hidden fruit");
+
+      resetTurn();
+    }, 850);
+  }
+}
+
+function resetTurn() {
+  firstCard = null;
+  secondCard = null;
+  lockBoard = false;
+}
+
+/* --------------------------------
+   WIN LEVEL
+-------------------------------- */
+
+function winLevel() {
+  gameRunning = false;
+  clearInterval(timer);
+  stopMusic();
+
+  score += timeLeft * 10;
+  scoreText.textContent = score;
+
+  applause();
+
+  message.textContent =
+    "🎉 WONDERFUL! YOU COMPLETED LEVEL " +
+    (currentLevel + 1) + "!";
+
+  startButton.hidden = true;
+
+  if (currentLevel < 9) {
+    nextButton.hidden = false;
+  } else {
+    nextButton.hidden = true;
+
+    levelTitle.textContent =
+      "🏆 FRUIT PUZZLE GRAND CHAMPION!";
+
+    instructions.textContent =
+      "You completed all 10 levels!";
+
+    message.textContent =
+      "Congratulations, Peniel Weekend School Champion!";
+
+    startButton.textContent = "PLAY AGAIN";
+    startButton.hidden = false;
+
+    currentLevel = 0;
+  }
+}
+
+/* --------------------------------
+   LOSE LEVEL
+-------------------------------- */
+
+function loseLevel() {
+  gameRunning = false;
+  clearInterval(timer);
+  stopMusic();
+
+  wooSound();
+
+  message.textContent =
+    "Wooo! Time is up. Try this level again!";
+
+  startButton.textContent = "TRY AGAIN";
+  startButton.hidden = false;
+
+  nextButton.hidden = true;
+}
+
+/* --------------------------------
+   NEXT LEVEL
+-------------------------------- */
+
+function nextLevel() {
+  if (currentLevel < 9) {
+    currentLevel++;
+    createLevel();
+  }
+}
+
+/* --------------------------------
+   RESTART
+-------------------------------- */
+
+function restartGame() {
+  clearInterval(timer);
+  stopMusic();
+
+  currentLevel = 0;
+  score = 0;
+
+  startButton.textContent = "START GAME";
+
+  createLevel();
+}
+
+/* --------------------------------
+   SOUND BUTTON
+-------------------------------- */
+
+soundButton.addEventListener("click", () => {
+  soundEnabled = !soundEnabled;
+
+  soundButton.textContent =
+    soundEnabled ? "🔊 Sound ON" : "🔇 Sound OFF";
+
+  if (soundEnabled && gameRunning) {
+    startMusic();
+  } else {
+    stopMusic();
+  }
+
+  if (soundEnabled) {
+    getAudio();
+    tone(600, 0.15, "sine", 0.05);
   }
 });
 
-document.addEventListener("keyup", event => {
-  if (event.key === "ArrowLeft") {
-    leftPressed = false;
-  }
+/* --------------------------------
+   BUTTONS
+-------------------------------- */
 
-  if (event.key === "ArrowRight") {
-    rightPressed = false;
+startButton.addEventListener("click", () => {
+  if (currentLevel === 0 &&
+      score === 0 &&
+      startButton.textContent === "PLAY AGAIN") {
+    restartGame();
+  } else {
+    startGame();
   }
 });
 
-startButton.addEventListener("click", startGame);
+nextButton.addEventListener("click", nextLevel);
 
-// Initial screen
-draw();
-gameLoop();
+restartButton.addEventListener("click", restartGame);
+
+/* --------------------------------
+   INITIAL GAME
+-------------------------------- */
+
+createLevel();
 </script>
 
 </body>
