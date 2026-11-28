@@ -14,202 +14,178 @@
 body {
   margin: 0;
   font-family: Arial, sans-serif;
-  background: linear-gradient(135deg, #fff7ed, #dbeafe);
-  color: #172554;
+  background: linear-gradient(135deg, #052e16, #14532d, #064e3b);
+  color: white;
   text-align: center;
 }
 
 header {
-  background: linear-gradient(90deg, #7c3aed, #2563eb);
-  color: white;
-  padding: 18px 10px;
+  padding: 20px 10px;
+  background: #064e3b;
+  border-bottom: 4px solid #facc15;
 }
 
-header h1 {
+h1 {
+  color: #fde047;
   margin: 5px;
-  font-size: clamp(22px, 5vw, 34px);
+  font-size: clamp(23px, 5vw, 36px);
 }
 
 header p {
-  margin: 5px;
-  font-weight: bold;
+  margin: 8px;
+  color: #dcfce7;
 }
 
 .container {
-  max-width: 850px;
-  margin: auto;
-  padding: 12px;
-}
-
-.panel {
-  background: white;
-  padding: 15px;
-  border-radius: 18px;
-  box-shadow: 0 5px 18px #00000015;
-  margin-bottom: 12px;
+  width: min(95%, 750px);
+  margin: 18px auto;
+  padding: 18px;
+  background: rgba(0, 0, 0, 0.25);
+  border-radius: 20px;
 }
 
 .stats {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 8px;
+  margin-bottom: 15px;
 }
 
 .stat {
-  background: #eff6ff;
+  background: #166534;
+  padding: 12px 5px;
   border-radius: 12px;
-  padding: 10px 4px;
   font-weight: bold;
 }
 
-.stat span {
-  display: block;
-  color: #7c3aed;
-  font-size: 20px;
-  margin-top: 5px;
-}
-
-#levelTitle {
-  color: #7c3aed;
-  font-size: 23px;
-  margin: 10px;
-}
-
-#instructions {
-  line-height: 1.5;
-}
-
-#board {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 9px;
-  max-width: 620px;
-  margin: 15px auto;
-}
-
-.card {
-  min-width: 0;
-  aspect-ratio: 1 / 1;
-  border: 3px solid #c4b5fd;
-  border-radius: 15px;
-  background: linear-gradient(145deg, #8b5cf6, #4f46e5);
-  color: white;
-  font-size: clamp(23px, 6vw, 45px);
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-direction: column;
-  box-shadow: 0 4px 0 #4338ca;
-  transition: transform 0.15s;
-  padding: 3px;
-}
-
-.card:active {
-  transform: scale(0.94);
-}
-
-.card .fruitName {
-  font-size: clamp(9px, 2.5vw, 13px);
-  font-weight: bold;
-  margin-top: 3px;
-}
-
-.card.hidden {
-  background: linear-gradient(145deg, #8b5cf6, #4f46e5);
-}
-
-.card.hidden::after {
-  content: "🍎";
-  opacity: 0.85;
-}
-
-.card.open,
-.card.matched {
-  background: #fef3c7;
-  border-color: #f59e0b;
-  color: #172554;
-  box-shadow: 0 4px 0 #d97706;
-}
-
-.card.matched {
-  background: #dcfce7;
-  border-color: #22c55e;
-  box-shadow: 0 4px 0 #15803d;
-  cursor: default;
-}
-
-.card:disabled {
-  opacity: 1;
-}
-
-button.action {
-  border: none;
-  border-radius: 12px;
-  padding: 13px 20px;
-  margin: 5px;
-  background: #7c3aed;
-  color: white;
-  font-weight: bold;
-  font-size: 16px;
-  cursor: pointer;
-}
-
-button.action.green {
-  background: #16a34a;
-}
-
-button.action.orange {
-  background: #ea580c;
-}
-
-button.action:disabled {
-  opacity: 0.5;
-}
-
-#message {
-  min-height: 28px;
-  font-weight: bold;
-  color: #7c3aed;
-  margin: 10px;
+#progressBox {
+  background: #334155;
+  height: 14px;
+  border-radius: 20px;
+  overflow: hidden;
+  margin: 12px 0 20px;
 }
 
 #progress {
-  height: 13px;
-  background: #e5e7eb;
-  border-radius: 20px;
-  overflow: hidden;
-  margin: 12px 0;
-}
-
-#progressBar {
-  width: 0%;
   height: 100%;
-  background: linear-gradient(90deg, #22c55e, #84cc16);
+  width: 0%;
+  background: #facc15;
   transition: width 0.3s;
 }
 
-#soundButton {
-  background: #0f172a;
+#questionBox {
+  background: #fefce8;
+  color: #14532d;
+  padding: 20px 10px;
+  border-radius: 18px;
+}
+
+#question {
+  font-size: 22px;
+  font-weight: bold;
+}
+
+#fruitEmoji {
+  font-size: 55px;
+  margin: 10px;
+}
+
+button {
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+  border-radius: 12px;
+  padding: 13px 18px;
+  font-size: 16px;
+}
+
+button:active {
+  transform: scale(0.97);
+}
+
+#listenButton {
+  background: #2563eb;
+  color: white;
+  margin: 10px;
+}
+
+#options {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.fruitButton {
+  background: #fef3c7;
+  color: #422006;
+  border: 3px solid #fbbf24;
+  min-height: 90px;
+  font-size: 20px;
+}
+
+.fruitButton .emoji {
+  display: block;
+  font-size: 35px;
+  margin-bottom: 5px;
+}
+
+.fruitButton.correct {
+  background: #86efac;
+  border-color: #16a34a;
+}
+
+.fruitButton.wrong {
+  background: #fecaca;
+  border-color: #dc2626;
+}
+
+#message {
+  min-height: 45px;
+  margin: 15px 0;
+  font-size: 18px;
+  font-weight: bold;
+  color: #fde047;
+}
+
+.mainButton {
+  background: #facc15;
+  color: #422006;
+  margin: 5px;
+}
+
+.secondaryButton {
+  background: #cbd5e1;
+  color: #0f172a;
+  margin: 5px;
+}
+
+.soundControls {
+  margin-top: 15px;
+}
+
+.soundControls button {
+  font-size: 14px;
+  padding: 10px;
 }
 
 footer {
-  padding: 15px;
-  font-weight: bold;
-  color: #475569;
+  padding: 20px;
+  color: #bbf7d0;
 }
 
 @media (max-width: 420px) {
-  .stats {
-    grid-template-columns: repeat(2, 1fr);
+  .container {
+    padding: 12px;
   }
 
-  #board {
-    gap: 6px;
+  .fruitButton {
+    font-size: 17px;
+    min-height: 80px;
   }
 
-  .card {
-    border-radius: 10px;
+  #question {
+    font-size: 19px;
   }
 }
 </style>
@@ -218,163 +194,204 @@ footer {
 <body>
 
 <header>
-  <h1>🍓 Peniel Weekend School</h1>
-  <p>GAME PUZZLE 🍍</p>
-  <p>Learn Fruits • Think Fast • Have Fun!</p>
+  <h1>🍉 Peniel Weekend School</h1>
+  <h2>Game Puzzle</h2>
+  <p>Listen carefully. Identify the fruit. Become a champion!</p>
 </header>
 
 <div class="container">
 
-  <div class="panel">
-
-    <div class="stats">
-      <div class="stat">
-        LEVEL
-        <span id="level">1 / 10</span>
-      </div>
-
-      <div class="stat">
-        TIME
-        <span id="time">60</span>
-      </div>
-
-      <div class="stat">
-        SCORE
-        <span id="score">0</span>
-      </div>
-
-      <div class="stat">
-        MATCHES
-        <span id="matches">0</span>
-      </div>
+  <div class="stats">
+    <div class="stat">
+      LEVEL<br>
+      <span id="level">1</span>/10
     </div>
 
-    <h2 id="levelTitle">Level 1: Fruit Beginner</h2>
-
-    <p id="instructions">
-      Find and match two identical fruits.
-      Remember where each fruit is hidden!
-    </p>
-
-    <div id="progress">
-      <div id="progressBar"></div>
+    <div class="stat">
+      SCORE<br>
+      <span id="score">0</span>
     </div>
 
-    <button class="action green" id="startButton">
-      START GAME
+    <div class="stat">
+      QUESTIONS<br>
+      <span id="questionCount">0</span>
+    </div>
+  </div>
+
+  <div id="progressBox">
+    <div id="progress"></div>
+  </div>
+
+  <div id="questionBox">
+    <div id="fruitEmoji">🍓</div>
+    <div id="question">
+      Press START to begin!
+    </div>
+    <button id="listenButton">
+      🔊 Hear the Fruit
+    </button>
+  </div>
+
+  <div id="options"></div>
+
+  <div id="message">
+    Get ready for your fruit challenge!
+  </div>
+
+  <button class="mainButton" id="startButton">
+    START GAME
+  </button>
+
+  <button class="secondaryButton" id="restartButton">
+    RESTART
+  </button>
+
+  <div class="soundControls">
+    <button class="secondaryButton" id="musicButton">
+      🎵 Music: ON
     </button>
 
-    <button class="action" id="soundButton">
-      🔊 Sound ON
+    <button class="secondaryButton" id="soundButton">
+      🔊 Sound: ON
     </button>
-
-    <p id="message">
-      Press START GAME to begin.
-    </p>
-
-    <div id="board"></div>
-
-    <button class="action orange" id="nextButton" hidden>
-      NEXT LEVEL ➜
-    </button>
-
-    <button class="action green" id="restartButton">
-      RESTART
-    </button>
-
   </div>
 
 </div>
 
 <footer>
-  PENIEL WEEKEND SCHOOL
-  <br>
-  Education • Fun • Excellence
+  Peniel Weekend School<br>
+  Learning Through Play
 </footer>
 
 <script>
-/* --------------------------------
-   FRUIT COLLECTION
--------------------------------- */
+/* ==================================
+   FRUIT DATABASE
+================================== */
 
 const fruits = [
-  { emoji: "🍎", name: "Apple" },
-  { emoji: "🍌", name: "Banana" },
-  { emoji: "🍇", name: "Grapes" },
-  { emoji: "🍊", name: "Orange" },
-  { emoji: "🍍", name: "Pineapple" },
-  { emoji: "🍉", name: "Watermelon" },
-  { emoji: "🥭", name: "Mango" },
-  { emoji: "🍓", name: "Strawberry" },
-  { emoji: "🍒", name: "Cherry" },
-  { emoji: "🥝", name: "Kiwi" },
-  { emoji: "🍑", name: "Peach" },
-  { emoji: "🍐", name: "Pear" },
-  { emoji: "🍋", name: "Lemon" },
-  { emoji: "🥥", name: "Coconut" },
-  { emoji: "🫐", name: "Blueberry" },
-  { emoji: "🍈", name: "Melon" },
-  { emoji: "🍏", name: "Green Apple" },
-  { emoji: "🍅", name: "Tomato" }
+  { name: "Apple", emoji: "🍎" },
+  { name: "Banana", emoji: "🍌" },
+  { name: "Orange", emoji: "🍊" },
+  { name: "Mango", emoji: "🥭" },
+  { name: "Pineapple", emoji: "🍍" },
+  { name: "Watermelon", emoji: "🍉" },
+  { name: "Grapes", emoji: "🍇" },
+  { name: "Strawberry", emoji: "🍓" },
+  { name: "Coconut", emoji: "🥥" },
+  { name: "Pawpaw", emoji: "🍈" },
+  { name: "Lemon", emoji: "🍋" },
+  { name: "Cherry", emoji: "🍒" },
+  { name: "Peach", emoji: "🍑" },
+  { name: "Pear", emoji: "🍐" },
+  { name: "Kiwi", emoji: "🥝" },
+  { name: "Avocado", emoji: "🥑" },
+  { name: "Guava", emoji: "🍏" },
+  { name: "Blueberry", emoji: "🫐" },
+  { name: "Plum", emoji: "🟣" },
+  { name: "Tomato", emoji: "🍅" }
 ];
 
-/* --------------------------------
-   LEVEL SETTINGS
--------------------------------- */
+/* ==================================
+   GAME SETTINGS
+================================== */
 
-const levels = [
-  { pairs: 3, time: 60, name: "Fruit Beginner" },
-  { pairs: 4, time: 55, name: "Fruit Explorer" },
-  { pairs: 5, time: 50, name: "Fruit Detective" },
-  { pairs: 6, time: 48, name: "Fruit Genius" },
-  { pairs: 7, time: 45, name: "Fruit Master" },
-  { pairs: 8, time: 42, name: "Fruit Champion" },
-  { pairs: 9, time: 40, name: "Fruit Expert" },
-  { pairs: 10, time: 38, name: "Fruit Professor" },
-  { pairs: 11, time: 35, name: "Fruit Legend" },
-  { pairs: 12, time: 32, name: "Fruit Grandmaster" }
-];
-
-/* --------------------------------
-   GAME VARIABLES
--------------------------------- */
-
-const board = document.getElementById("board");
-const levelText = document.getElementById("level");
-const timeText = document.getElementById("time");
-const scoreText = document.getElementById("score");
-const matchesText = document.getElementById("matches");
-const message = document.getElementById("message");
-const levelTitle = document.getElementById("levelTitle");
-const instructions = document.getElementById("instructions");
-const progressBar = document.getElementById("progressBar");
-const startButton = document.getElementById("startButton");
-const nextButton = document.getElementById("nextButton");
-const restartButton = document.getElementById("restartButton");
-const soundButton = document.getElementById("soundButton");
-
-let currentLevel = 0;
+let level = 1;
 let score = 0;
-let matches = 0;
-let timeLeft = 60;
-let cards = [];
-let firstCard = null;
-let secondCard = null;
-let lockBoard = false;
-let gameRunning = false;
-let timer = null;
-let soundEnabled = true;
+let questionsAnswered = 0;
+let questionsCorrect = 0;
+let currentFruit = null;
+let gameStarted = false;
+let locked = false;
 
-/* --------------------------------
-   SOUND SYSTEM
-   Generated in the browser
--------------------------------- */
+let musicOn = true;
+let soundOn = true;
+
+const levelQuestions = [
+  3, 4, 5, 6, 7, 8, 9, 10, 12, 15
+];
+
+const levelChoices = [
+  3, 4, 5, 6, 7, 8, 9, 10, 12, 15
+];
+
+/* ==================================
+   HTML ELEMENTS
+================================== */
+
+const levelDisplay =
+  document.getElementById("level");
+
+const scoreDisplay =
+  document.getElementById("score");
+
+const questionCountDisplay =
+  document.getElementById("questionCount");
+
+const questionDisplay =
+  document.getElementById("question");
+
+const fruitEmoji =
+  document.getElementById("fruitEmoji");
+
+const optionsBox =
+  document.getElementById("options");
+
+const message =
+  document.getElementById("message");
+
+const progress =
+  document.getElementById("progress");
+
+const startButton =
+  document.getElementById("startButton");
+
+const restartButton =
+  document.getElementById("restartButton");
+
+const listenButton =
+  document.getElementById("listenButton");
+
+const musicButton =
+  document.getElementById("musicButton");
+
+const soundButton =
+  document.getElementById("soundButton");
+
+/* ==================================
+   SPEECH SOUND
+================================== */
+
+function speakFruit(name) {
+  if (!soundOn) return;
+
+  if (!("speechSynthesis" in window)) {
+    message.textContent =
+      "Your browser does not support fruit speech.";
+    return;
+  }
+
+  window.speechSynthesis.cancel();
+
+  const speech = new SpeechSynthesisUtterance(name);
+
+  speech.lang = "en-US";
+  speech.rate = 0.75;
+  speech.pitch = 1.1;
+  speech.volume = 1;
+
+  window.speechSynthesis.speak(speech);
+}
+
+/* ==================================
+   AUDIO ENGINE
+   Music, applause and losing sound
+================================== */
 
 let audioContext = null;
 let musicTimer = null;
 let musicStep = 0;
 
-function getAudio() {
+function createAudio() {
   if (!audioContext) {
     const AudioContextClass =
       window.AudioContext ||
@@ -389,66 +406,72 @@ function getAudio() {
       audioContext.state === "suspended") {
     audioContext.resume();
   }
-
-  return audioContext;
 }
 
-function tone(frequency, duration, type, volume) {
-  if (!soundEnabled) return;
+function tone(frequency, duration, type = "sine",
+             volume = 0.15, delay = 0) {
+  if (!soundOn || !audioContext) return;
 
-  const audio = getAudio();
-  if (!audio) return;
+  const oscillator =
+    audioContext.createOscillator();
 
-  const oscillator = audio.createOscillator();
-  const gain = audio.createGain();
+  const gain =
+    audioContext.createGain();
 
-  oscillator.type = type || "sine";
+  oscillator.type = type;
   oscillator.frequency.value = frequency;
 
   gain.gain.setValueAtTime(
-    volume || 0.08,
-    audio.currentTime
+    0.001,
+    audioContext.currentTime + delay
+  );
+
+  gain.gain.exponentialRampToValueAtTime(
+    volume,
+    audioContext.currentTime + delay + 0.02
   );
 
   gain.gain.exponentialRampToValueAtTime(
     0.001,
-    audio.currentTime + duration
+    audioContext.currentTime + delay + duration
   );
 
   oscillator.connect(gain);
-  gain.connect(audio.destination);
+  gain.connect(audioContext.destination);
 
-  oscillator.start();
-  oscillator.stop(audio.currentTime + duration);
+  oscillator.start(audioContext.currentTime + delay);
+
+  oscillator.stop(
+    audioContext.currentTime + delay + duration
+  );
 }
 
-/* Background gaming soundtrack */
+/* Gaming soundtrack */
 
 function startMusic() {
-  stopMusic();
+  if (!musicOn || musicTimer) return;
 
-  if (!soundEnabled) return;
+  createAudio();
 
-  const melody = [
-    523, 659, 784, 659,
-    587, 698, 880, 698,
-    523, 659, 784, 988,
-    880, 784, 659, 587
+  const notes = [
+    392, 440, 523, 440,
+    392, 330, 392, 523,
+    587, 523, 440, 392
   ];
 
   musicTimer = setInterval(() => {
-    if (!gameRunning || !soundEnabled) return;
+    if (!musicOn || !audioContext) return;
 
-    const note = melody[musicStep % melody.length];
+    const note = notes[musicStep % notes.length];
 
-    tone(note, 0.18, "triangle", 0.025);
+    tone(note, 0.18, "triangle", 0.035);
 
     if (musicStep % 4 === 0) {
-      tone(note / 2, 0.35, "sine", 0.018);
+      tone(note / 2, 0.25, "sine", 0.025);
     }
 
     musicStep++;
-  }, 280);
+  }, 230);
 }
 
 function stopMusic() {
@@ -458,417 +481,399 @@ function stopMusic() {
   }
 }
 
-/* Applause sound for winning */
+/* Applause sound */
 
 function applause() {
-  if (!soundEnabled) return;
+  if (!soundOn) return;
 
-  for (let i = 0; i < 18; i++) {
-    setTimeout(() => {
-      tone(
-        500 + Math.random() * 1300,
-        0.08,
-        "square",
-        0.035
-      );
-    }, i * 65);
+  createAudio();
+
+  // Happy victory melody
+  tone(523, 0.2, "triangle", 0.15);
+  tone(659, 0.2, "triangle", 0.15, 0.2);
+  tone(784, 0.4, "triangle", 0.15, 0.4);
+
+  // Clap-like noise
+  if (!audioContext) return;
+
+  const length =
+    audioContext.sampleRate * 1.2;
+
+  const buffer =
+    audioContext.createBuffer(
+      1,
+      length,
+      audioContext.sampleRate
+    );
+
+  const data = buffer.getChannelData(0);
+
+  for (let i = 0; i < length; i++) {
+    data[i] = (Math.random() * 2 - 1) *
+              (Math.random() > 0.5 ? 1 : 0.2);
   }
 
-  tone(660, 0.25, "triangle", 0.08);
-  setTimeout(() => tone(880, 0.35, "triangle", 0.08), 180);
+  const noise =
+    audioContext.createBufferSource();
+
+  const filter =
+    audioContext.createBiquadFilter();
+
+  const gain =
+    audioContext.createGain();
+
+  noise.buffer = buffer;
+  filter.type = "highpass";
+  filter.frequency.value = 1000;
+
+  gain.gain.value = 0.12;
+
+  noise.connect(filter);
+  filter.connect(gain);
+  gain.connect(audioContext.destination);
+
+  noise.start();
+  noise.stop(audioContext.currentTime + 1.2);
 }
 
-/* Wooo sound for losing */
+/* Woo sound when losing */
 
 function wooSound() {
-  if (!soundEnabled) return;
+  if (!soundOn) return;
 
-  tone(450, 0.3, "sawtooth", 0.07);
+  createAudio();
 
-  setTimeout(() => {
-    tone(350, 0.35, "sawtooth", 0.07);
-  }, 250);
+  tone(350, 0.25, "sawtooth", 0.1);
+  tone(280, 0.35, "sawtooth", 0.1, 0.25);
+  tone(220, 0.45, "sawtooth", 0.1, 0.6);
 
-  setTimeout(() => {
-    tone(220, 0.5, "sawtooth", 0.06);
-  }, 550);
+  if ("speechSynthesis" in window) {
+    const woo =
+      new SpeechSynthesisUtterance("Wooo!");
+
+    woo.rate = 0.7;
+    woo.pitch = 0.7;
+    woo.volume = 1;
+
+    window.speechSynthesis.speak(woo);
+  }
 }
 
-/* Match sound */
+/* ==================================
+   GAME FUNCTIONS
+================================== */
 
-function matchSound() {
-  tone(700, 0.12, "sine", 0.05);
-  setTimeout(() => tone(950, 0.15, "sine", 0.05), 100);
+function shuffle(array) {
+  return array.sort(() => Math.random() - 0.5);
 }
 
-/* --------------------------------
-   CREATE LEVEL
--------------------------------- */
-
-function createLevel() {
-  clearInterval(timer);
-  stopMusic();
-
-  const settings = levels[currentLevel];
-
-  matches = 0;
-  firstCard = null;
-  secondCard = null;
-  lockBoard = false;
-  gameRunning = false;
-  timeLeft = settings.time;
-
-  levelText.textContent =
-    (currentLevel + 1) + " / 10";
-
-  timeText.textContent = timeLeft;
-  scoreText.textContent = score;
-  matchesText.textContent =
-    "0 / " + settings.pairs;
-
-  levelTitle.textContent =
-    "Level " + (currentLevel + 1) +
-    ": " + settings.name;
-
-  instructions.textContent =
-    "Match " + settings.pairs +
-    " pairs of fruits before time runs out!";
-
-  progressBar.style.width = "0%";
-
-  message.textContent =
-    "Press START GAME when you are ready.";
-
-  nextButton.hidden = true;
-  startButton.hidden = false;
-
-  board.innerHTML = "";
-
-  const selectedFruits = fruits.slice(
-    0,
-    settings.pairs
-  );
-
-  cards = [];
-
-  selectedFruits.forEach((fruit, index) => {
-    cards.push({
-      id: index,
-      fruit: fruit
-    });
-
-    cards.push({
-      id: index,
-      fruit: fruit
-    });
-  });
-
-  // Shuffle cards
-  cards.sort(() => Math.random() - 0.5);
-
-  // Increase columns on difficult levels
-  let columns = 4;
-
-  if (settings.pairs >= 7) columns = 5;
-  if (settings.pairs >= 10) columns = 6;
-
-  board.style.gridTemplateColumns =
-    "repeat(" + columns + ", 1fr)";
-
-  cards.forEach((cardData, index) => {
-    const card = document.createElement("button");
-
-    card.className = "card hidden";
-    card.dataset.id = cardData.id;
-    card.dataset.index = index;
-    card.setAttribute("aria-label", "Hidden fruit");
-
-    card.innerHTML = `
-      <span class="fruitEmoji"></span>
-      <span class="fruitName"></span>
-    `;
-
-    card.addEventListener("click", () => {
-      flipCard(card, cardData);
-    });
-
-    board.appendChild(card);
-  });
+function getRandomFruit() {
+  return fruits[
+    Math.floor(Math.random() * fruits.length)
+  ];
 }
-
-/* --------------------------------
-   START GAME
--------------------------------- */
 
 function startGame() {
-  getAudio();
-
-  if (gameRunning) return;
-
-  gameRunning = true;
-  startButton.hidden = true;
-
-  message.textContent =
-    "Game started! Find the matching fruits.";
-
+  createAudio();
   startMusic();
 
-  timer = setInterval(() => {
-    if (!gameRunning) return;
+  level = 1;
+  score = 0;
+  questionsAnswered = 0;
+  questionsCorrect = 0;
 
-    timeLeft--;
-    timeText.textContent = timeLeft;
+  gameStarted = true;
+  locked = false;
 
-    if (timeLeft <= 0) {
-      loseLevel();
-    }
-  }, 1000);
+  updateStats();
+
+  message.textContent =
+    "Listen carefully and choose the correct fruit!";
+
+  startButton.textContent = "GAME IN PROGRESS";
+
+  nextQuestion();
 }
 
-/* --------------------------------
-   FLIP CARD
--------------------------------- */
+function nextQuestion() {
+  if (!gameStarted) return;
 
-function flipCard(card, data) {
-  if (!gameRunning) return;
-  if (lockBoard) return;
-  if (card.classList.contains("matched")) return;
-  if (card === firstCard) return;
+  locked = false;
 
-  card.classList.remove("hidden");
-  card.classList.add("open");
+  const totalQuestions =
+    levelQuestions[level - 1];
 
-  card.querySelector(".fruitEmoji").textContent =
-    data.fruit.emoji;
-
-  card.querySelector(".fruitName").textContent =
-    data.fruit.name;
-
-  card.setAttribute(
-    "aria-label",
-    data.fruit.name
-  );
-
-  if (!firstCard) {
-    firstCard = card;
+  if (questionsCorrect >= totalQuestions) {
+    completeLevel();
     return;
   }
 
-  secondCard = card;
-  lockBoard = true;
+  currentFruit = getRandomFruit();
 
-  checkMatch();
-}
+  const choiceCount =
+    levelChoices[level - 1];
 
-/* --------------------------------
-   CHECK MATCH
--------------------------------- */
+  let choices = [currentFruit];
 
-function checkMatch() {
-  const isMatch =
-    firstCard.dataset.id ===
-    secondCard.dataset.id;
+  while (choices.length < choiceCount) {
+    const fruit = getRandomFruit();
 
-  if (isMatch) {
-    firstCard.classList.remove("open");
-    secondCard.classList.remove("open");
+    if (!choices.some(f => f.name === fruit.name)) {
+      choices.push(fruit);
+    }
+  }
 
-    firstCard.classList.add("matched");
-    secondCard.classList.add("matched");
+  choices = shuffle(choices);
 
-    firstCard.disabled = true;
-    secondCard.disabled = true;
+  // Audio-only challenge begins at Level 5
+  if (level >= 5) {
+    fruitEmoji.textContent = "🎧";
+    questionDisplay.textContent =
+      "Listen and identify the fruit!";
+  } else {
+    fruitEmoji.textContent = "🍎🍌🍉";
+    questionDisplay.textContent =
+      "Which fruit did you hear?";
+  }
 
-    matches++;
+  optionsBox.innerHTML = "";
 
-    const settings = levels[currentLevel];
+  choices.forEach(fruit => {
+    const button =
+      document.createElement("button");
 
-    matchesText.textContent =
-      matches + " / " + settings.pairs;
+    button.className = "fruitButton";
 
-    score += 100;
-    scoreText.textContent = score;
+    button.innerHTML =
+      '<span class="emoji">' +
+      fruit.emoji +
+      '</span>';
 
-    progressBar.style.width =
-      (matches / settings.pairs * 100) + "%";
-
-    message.textContent =
-      "Excellent! You matched " +
-      firstCard.querySelector(".fruitName").textContent +
-      "!";
-
-    matchSound();
-
-    resetTurn();
-
-    if (matches === settings.pairs) {
-      winLevel();
+    if (level < 5) {
+      button.innerHTML += fruit.name;
+    } else {
+      button.innerHTML += "Choose";
     }
 
-  } else {
+    button.addEventListener("click", () => {
+      chooseFruit(fruit, button);
+    });
+
+    optionsBox.appendChild(button);
+  });
+
+  updateProgress();
+
+  setTimeout(() => {
+    speakFruit(currentFruit.name);
+  }, 400);
+}
+
+function chooseFruit(selected, button) {
+  if (!gameStarted || locked) return;
+
+  locked = true;
+  questionsAnswered++;
+
+  if (selected.name === currentFruit.name) {
+    questionsCorrect++;
+    score += level * 10;
+
+    button.classList.add("correct");
+
     message.textContent =
-      "Not a match! Try again.";
+      "🎉 Correct! Excellent listening!";
+
+    tone(700, 0.15, "sine", 0.12);
+    tone(900, 0.2, "sine", 0.12, 0.15);
+
+    updateStats();
+    updateProgress();
 
     setTimeout(() => {
-      firstCard.classList.remove("open");
-      secondCard.classList.remove("open");
+      nextQuestion();
+    }, 1200);
 
-      firstCard.classList.add("hidden");
-      secondCard.classList.add("hidden");
+  } else {
+    button.classList.add("wrong");
 
-      firstCard.querySelector(".fruitEmoji").textContent = "";
-      secondCard.querySelector(".fruitEmoji").textContent = "";
+    message.textContent =
+      "❌ Wrong fruit! You must restart at Level 1.";
 
-      firstCard.querySelector(".fruitName").textContent = "";
-      secondCard.querySelector(".fruitName").textContent = "";
+    gameStarted = false;
+    stopMusic();
 
-      firstCard.setAttribute("aria-label", "Hidden fruit");
-      secondCard.setAttribute("aria-label", "Hidden fruit");
+    wooSound();
 
-      resetTurn();
-    }, 850);
+    level = 1;
+    score = 0;
+    questionsAnswered = 0;
+    questionsCorrect = 0;
+
+    startButton.textContent = "START AGAIN";
+
+    setTimeout(() => {
+      optionsBox.innerHTML = "";
+
+      questionDisplay.textContent =
+        "You lost! Press START to try again.";
+
+      fruitEmoji.textContent = "😢";
+
+      updateStats();
+      updateProgress();
+    }, 1200);
   }
 }
 
-function resetTurn() {
-  firstCard = null;
-  secondCard = null;
-  lockBoard = false;
-}
-
-/* --------------------------------
-   WIN LEVEL
--------------------------------- */
-
-function winLevel() {
-  gameRunning = false;
-  clearInterval(timer);
+function completeLevel() {
+  gameStarted = false;
   stopMusic();
-
-  score += timeLeft * 10;
-  scoreText.textContent = score;
 
   applause();
 
   message.textContent =
-    "🎉 WONDERFUL! YOU COMPLETED LEVEL " +
-    (currentLevel + 1) + "!";
+    "👏 LEVEL " + level + " COMPLETED!";
 
-  startButton.hidden = true;
+  optionsBox.innerHTML = "";
 
-  if (currentLevel < 9) {
-    nextButton.hidden = false;
-  } else {
-    nextButton.hidden = true;
+  fruitEmoji.textContent = "🏆";
 
-    levelTitle.textContent =
-      "🏆 FRUIT PUZZLE GRAND CHAMPION!";
-
-    instructions.textContent =
-      "You completed all 10 levels!";
-
-    message.textContent =
-      "Congratulations, Peniel Weekend School Champion!";
+  if (level === 10) {
+    questionDisplay.textContent =
+      "CONGRATULATIONS! YOU ARE THE FRUIT CHAMPION!";
 
     startButton.textContent = "PLAY AGAIN";
-    startButton.hidden = false;
 
-    currentLevel = 0;
+    message.textContent =
+      "🎓 You completed all 10 levels!";
+
+    return;
   }
+
+  questionDisplay.textContent =
+    "You have won Level " + level + "!";
+
+  startButton.textContent =
+    "START LEVEL " + (level + 1);
+
+  startButton.onclick = nextLevel;
 }
-
-/* --------------------------------
-   LOSE LEVEL
--------------------------------- */
-
-function loseLevel() {
-  gameRunning = false;
-  clearInterval(timer);
-  stopMusic();
-
-  wooSound();
-
-  message.textContent =
-    "Wooo! Time is up. Try this level again!";
-
-  startButton.textContent = "TRY AGAIN";
-  startButton.hidden = false;
-
-  nextButton.hidden = true;
-}
-
-/* --------------------------------
-   NEXT LEVEL
--------------------------------- */
 
 function nextLevel() {
-  if (currentLevel < 9) {
-    currentLevel++;
-    createLevel();
-  }
-}
+  level++;
 
-/* --------------------------------
-   RESTART
--------------------------------- */
+  questionsAnswered = 0;
+  questionsCorrect = 0;
+
+  gameStarted = true;
+  locked = false;
+
+  createAudio();
+  startMusic();
+
+  updateStats();
+
+  message.textContent =
+    "Welcome to Level " + level +
+    "! The puzzle is getting harder.";
+
+  startButton.textContent = "GAME IN PROGRESS";
+  startButton.onclick = startGame;
+
+  nextQuestion();
+}
 
 function restartGame() {
-  clearInterval(timer);
   stopMusic();
 
-  currentLevel = 0;
+  if ("speechSynthesis" in window) {
+    window.speechSynthesis.cancel();
+  }
+
+  level = 1;
   score = 0;
+  questionsAnswered = 0;
+  questionsCorrect = 0;
+
+  gameStarted = false;
+  locked = false;
+
+  optionsBox.innerHTML = "";
+
+  fruitEmoji.textContent = "🍓";
+  questionDisplay.textContent =
+    "Press START to begin!";
+
+  message.textContent =
+    "Ready for the fruit puzzle?";
 
   startButton.textContent = "START GAME";
+  startButton.onclick = startGame;
 
-  createLevel();
+  updateStats();
+  updateProgress();
 }
 
-/* --------------------------------
-   SOUND BUTTON
--------------------------------- */
+function updateStats() {
+  levelDisplay.textContent = level;
+  scoreDisplay.textContent = score;
+  questionCountDisplay.textContent =
+    questionsCorrect + "/" +
+    levelQuestions[level - 1];
+}
 
-soundButton.addEventListener("click", () => {
-  soundEnabled = !soundEnabled;
+function updateProgress() {
+  const total =
+    levelQuestions[level - 1];
 
-  soundButton.textContent =
-    soundEnabled ? "🔊 Sound ON" : "🔇 Sound OFF";
+  const percent =
+    (questionsCorrect / total) * 100;
 
-  if (soundEnabled && gameRunning) {
+  progress.style.width = percent + "%";
+}
+
+/* ==================================
+   BUTTON EVENTS
+================================== */
+
+startButton.addEventListener("click", startGame);
+
+restartButton.addEventListener(
+  "click",
+  restartGame
+);
+
+listenButton.addEventListener("click", () => {
+  if (currentFruit) {
+    speakFruit(currentFruit.name);
+  }
+});
+
+musicButton.addEventListener("click", () => {
+  musicOn = !musicOn;
+
+  musicButton.textContent =
+    musicOn ? "🎵 Music: ON" : "🎵 Music: OFF";
+
+  if (musicOn) {
     startMusic();
   } else {
     stopMusic();
   }
-
-  if (soundEnabled) {
-    getAudio();
-    tone(600, 0.15, "sine", 0.05);
-  }
 });
 
-/* --------------------------------
-   BUTTONS
--------------------------------- */
+soundButton.addEventListener("click", () => {
+  soundOn = !soundOn;
 
-startButton.addEventListener("click", () => {
-  if (currentLevel === 0 &&
-      score === 0 &&
-      startButton.textContent === "PLAY AGAIN") {
-    restartGame();
-  } else {
-    startGame();
-  }
+  soundButton.textContent =
+    soundOn ? "🔊 Sound: ON" : "🔊 Sound: OFF";
 });
 
-nextButton.addEventListener("click", nextLevel);
+/* Initial setup */
 
-restartButton.addEventListener("click", restartGame);
-
-/* --------------------------------
-   INITIAL GAME
--------------------------------- */
-
-createLevel();
+updateStats();
+updateProgress();
 </script>
 
 </body>
