@@ -1,74 +1,510 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The Lost Drum</title>
+<meta charset="UTF-8">
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>Highway Racer - Stage Racing</title>
+
 <style>
-body{font-family:Georgia,serif;background:#1b1a17;color:#f1e9d8;max-width:560px;margin:auto;padding:20px;line-height:1.5}
-button{display:block;width:100%;font-size:18px;padding:14px;margin:8px 0;text-align:left}
-#bag{color:#d9b45b}
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #101820;
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  user-select: none;
+}
+
+h1 {
+  color: #facc15;
+  margin: 12px 0 5px;
+}
+
+#gameBox {
+  width: min(100%, 500px);
+  margin: auto;
+  padding: 8px;
+}
+
+#hud {
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px;
+  background: #263445;
+  border-radius: 10px;
+  font-weight: bold;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #333;
+  border: 3px solid #64748b;
+  border-radius: 10px;
+  margin-top: 8px;
+}
+
+#message {
+  min-height: 25px;
+  color: #facc15;
+  font-weight: bold;
+  margin: 8px;
+}
+
+#controls {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  margin: 10px 0;
+}
+
+.control {
+  width: 100px;
+  height: 60px;
+  font-size: 28px;
+  font-weight: bold;
+  background: #334155;
+  color: white;
+  border: 2px solid #94a3b8;
+  border-radius: 15px;
+  touch-action: none;
+}
+
+.control:active {
+  background: #facc15;
+  color: black;
+}
+
+#startButton {
+  background: #16a34a;
+  color: white;
+  font-size: 18px;
+  font-weight: bold;
+  padding: 13px 25px;
+  border: none;
+  border-radius: 10px;
+  margin: 5px;
+}
 </style>
 </head>
+
 <body>
-<h1>The Lost Drum</h1>
-<p id="bag"></p>
-<p id="text"></p>
-<div id="choices"></div>
+
+<h1>🏁 HIGHWAY RACER</h1>
+
+<div id="gameBox">
+
+  <div id="hud">
+    <span>Stage: <span id="stage">1</span></span>
+    <span>Score: <span id="score">0</span></span>
+    <span>Speed: <span id="speed">0</span></span>
+  </div>
+
+  <canvas id="game" width="400" height="600"></canvas>
+
+  <div id="message">
+    Complete each stage to become a racing champion!
+  </div>
+
+  <button id="startButton">START RACE</button>
+
+  <div id="controls">
+    <button class="control" id="left">⬅</button>
+    <button class="control" id="right">➡</button>
+  </div>
+
+  <p>Use the arrow buttons or keyboard arrows to drive.</p>
+</div>
+
 <script>
-// Each scene: text, then choices.
-// A choice can "give" an item or "need" one before it appears.
-const scenes = {
-  village: { text: "Your village's royal drum is missing. The festival starts at sunset.", choices: [
-    { label: "Walk into the forest", to: "forest" },
-    { label: "Visit the old weaver", to: "weaver" } ] },
-  weaver: { text: "The weaver smiles. 'The forest is dark. Take what you need.'", choices: [
-    { label: "Take the lantern", to: "village", give: "lantern" },
-    { label: "Go back", to: "village" } ] },
-  forest: { text: "The path splits. You hear water on one side and see a cave on the other.", choices: [
-    { label: "Follow the water", to: "river" },
-    { label: "Enter the cave", to: "cave" },
-    { label: "Return to the village", to: "village" } ] },
-  river: { text: "A hungry parrot watches you from a mango tree.", choices: [
-    { label: "Pick a mango", to: "river", give: "mango" },
-    { label: "Offer the parrot a mango", to: "parrot", need: "mango" },
-    { label: "Go back", to: "forest" } ] },
-  parrot: { text: "'Thank you!' says the parrot. 'The cave guardian loves a song. Sing about the rain.'", choices: [
-    { label: "Remember the song", to: "forest", give: "rain song" } ] },
-  cave: { text: "It is very dark inside.", choices: [
-    { label: "Light the lantern", to: "guardian", need: "lantern" },
-    { label: "Walk on in the dark", to: "fall" },
-    { label: "Go back", to: "forest" } ] },
-  guardian: { text: "A giant tortoise sits on the royal drum.", choices: [
-    { label: "Sing the rain song", to: "win", need: "rain song" },
-    { label: "Grab the drum", to: "caught" },
-    { label: "Slip away", to: "forest" } ] },
-  fall: { text: "You fall into a pit. The adventure ends here.", choices: [] },
-  caught: { text: "The tortoise snaps awake and chases you home with no drum.", choices: [] },
-  win: { text: "The tortoise sways to your song and rolls the drum to you. The festival is saved. You win!", choices: [] }
+const canvas = document.getElementById("game");
+const ctx = canvas.getContext("2d");
+
+const stageText = document.getElementById("stage");
+const scoreText = document.getElementById("score");
+const speedText = document.getElementById("speed");
+const message = document.getElementById("message");
+const startButton = document.getElementById("startButton");
+
+const W = canvas.width;
+const H = canvas.height;
+
+const road = {
+  x: 65,
+  width: 270
 };
 
-let bag = new Set();
+const player = {
+  x: W / 2 - 22,
+  y: H - 120,
+  width: 44,
+  height: 80,
+  color: "#ef4444"
+};
 
-function show(name) {
-  const scene = scenes[name];
-  document.getElementById('text').textContent = scene.text;
-  document.getElementById('bag').textContent = 'Bag: ' + ([...bag].join(', ') || 'empty');
-  const box = document.getElementById('choices');
-  box.innerHTML = '';
-  const choices = scene.choices.length ? scene.choices : [{ label: 'Play again', to: 'village', reset: true }];
-  choices.filter(c => !c.need || bag.has(c.need)).forEach(c => {
-    const b = document.createElement('button');
-    b.textContent = c.label;
-    b.onclick = () => {
-      if (c.reset) bag = new Set();
-      if (c.give) bag.add(c.give);
-      show(c.to);
-    };
-    box.appendChild(b);
+const stageGoals = [0, 500, 1200, 2100, 3300];
+
+let enemies = [];
+let score = 0;
+let stage = 1;
+let roadLines = 0;
+let speed = 4;
+let spawnTimer = 0;
+let running = false;
+let gameOver = false;
+let stageBanner = 0;
+
+let leftPressed = false;
+let rightPressed = false;
+
+const enemyColors = [
+  "#2563eb",
+  "#f97316",
+  "#a855f7",
+  "#14b8a6",
+  "#eab308"
+];
+
+function drawRoad() {
+  // Grass
+  ctx.fillStyle = "#166534";
+  ctx.fillRect(0, 0, W, H);
+
+  // Road
+  ctx.fillStyle = "#374151";
+  ctx.fillRect(road.x, 0, road.width, H);
+
+  // Road edges
+  ctx.fillStyle = "#f8fafc";
+  ctx.fillRect(road.x + 8, 0, 5, H);
+  ctx.fillRect(road.x + road.width - 13, 0, 5, H);
+
+  // Moving lane markings
+  ctx.fillStyle = "#facc15";
+
+  for (let y = -60; y < H; y += 100) {
+    ctx.fillRect(
+      road.x + road.width / 3,
+      y + roadLines,
+      5,
+      50
+    );
+
+    ctx.fillRect(
+      road.x + (road.width * 2) / 3,
+      y + roadLines,
+      5,
+      50
+    );
+  }
+
+  roadLines += speed;
+
+  if (roadLines >= 100) {
+    roadLines = 0;
+  }
+}
+
+function drawCar(x, y, color) {
+  // Car body
+  ctx.fillStyle = color;
+  ctx.fillRect(x, y + 12, 44, 60);
+
+  // Front and rear bumpers
+  ctx.fillStyle = "#111827";
+  ctx.fillRect(x + 4, y + 5, 36, 10);
+  ctx.fillRect(x + 4, y + 70, 36, 8);
+
+  // Windows
+  ctx.fillStyle = "#bae6fd";
+  ctx.fillRect(x + 8, y + 18, 28, 18);
+  ctx.fillRect(x + 8, y + 43, 28, 17);
+
+  // Wheels
+  ctx.fillStyle = "#020617";
+  ctx.fillRect(x - 5, y + 18, 7, 18);
+  ctx.fillRect(x + 42, y + 18, 7, 18);
+  ctx.fillRect(x - 5, y + 52, 7, 18);
+  ctx.fillRect(x + 42, y + 52, 7, 18);
+
+  // Headlights
+  ctx.fillStyle = "#fef08a";
+  ctx.fillRect(x + 5, y + 5, 8, 5);
+  ctx.fillRect(x + 31, y + 5, 8, 5);
+}
+
+function spawnEnemy() {
+  const laneWidth = road.width / 3;
+
+  const lane = Math.floor(Math.random() * 3);
+
+  const x =
+    road.x +
+    lane * laneWidth +
+    laneWidth / 2 -
+    22;
+
+  enemies.push({
+    x: x,
+    y: -100,
+    width: 44,
+    height: 80,
+    color:
+      enemyColors[
+        Math.floor(Math.random() * enemyColors.length)
+      ]
   });
 }
-show('village');
+
+function drawEnemies() {
+  enemies.forEach(enemy => {
+    drawCar(enemy.x, enemy.y, enemy.color);
+  });
+}
+
+function updateEnemies() {
+  enemies.forEach(enemy => {
+    enemy.y += speed;
+
+    if (enemy.y > H) {
+      score += 100;
+    }
+  });
+
+  enemies = enemies.filter(enemy => enemy.y < H + 100);
+}
+
+function collision(a, b) {
+  return (
+    a.x + 5 < b.x + b.width - 5 &&
+    a.x + a.width - 5 > b.x + 5 &&
+    a.y + 10 < b.y + b.height - 10 &&
+    a.y + a.height - 10 > b.y + 10
+  );
+}
+
+function checkCollision() {
+  for (const enemy of enemies) {
+    if (collision(player, enemy)) {
+      endGame();
+      return;
+    }
+  }
+}
+
+function updateStage() {
+  let newStage = 1;
+
+  if (score >= stageGoals[4]) {
+    newStage = 5;
+  } else if (score >= stageGoals[3]) {
+    newStage = 4;
+  } else if (score >= stageGoals[2]) {
+    newStage = 3;
+  } else if (score >= stageGoals[1]) {
+    newStage = 2;
+  }
+
+  if (newStage > stage) {
+    stage = newStage;
+    stageBanner = 150;
+
+    message.textContent =
+      "🏆 Welcome to Stage " + stage + "!";
+
+    speed += 1.2;
+  }
+
+  stageText.textContent = stage;
+}
+
+function drawStageBanner() {
+  if (stageBanner > 0) {
+    ctx.fillStyle = "rgba(0,0,0,0.75)";
+    ctx.fillRect(35, 240, 330, 100);
+
+    ctx.fillStyle = "#facc15";
+    ctx.font = "bold 30px Arial";
+    ctx.textAlign = "center";
+
+    ctx.fillText(
+      "STAGE " + stage,
+      W / 2,
+      285
+    );
+
+    ctx.font = "18px Arial";
+    ctx.fillText(
+      "Race faster!",
+      W / 2,
+      315
+    );
+
+    stageBanner--;
+  }
+}
+
+function update() {
+  if (!running) return;
+
+  // Steering
+  if (leftPressed) {
+    player.x -= 6;
+  }
+
+  if (rightPressed) {
+    player.x += 6;
+  }
+
+  // Keep player on the road
+  player.x = Math.max(
+    road.x + 15,
+    Math.min(
+      road.x + road.width - player.width - 15,
+      player.x
+    )
+  );
+
+  spawnTimer++;
+
+  const spawnRate = Math.max(
+    25,
+    75 - stage * 10
+  );
+
+  if (spawnTimer > spawnRate) {
+    spawnEnemy();
+    spawnTimer = 0;
+  }
+
+  updateEnemies();
+  checkCollision();
+
+  score += 1;
+  speedText.textContent = Math.round(speed);
+  scoreText.textContent = score;
+
+  updateStage();
+}
+
+function draw() {
+  drawRoad();
+  drawEnemies();
+  drawCar(player.x, player.y, player.color);
+  drawStageBanner();
+}
+
+function gameLoop() {
+  update();
+  draw();
+  requestAnimationFrame(gameLoop);
+}
+
+function startGame() {
+  score = 0;
+  stage = 1;
+  speed = 4;
+  spawnTimer = 0;
+  enemies = [];
+  roadLines = 0;
+  stageBanner = 0;
+
+  player.x = W / 2 - 22;
+
+  running = true;
+  gameOver = false;
+
+  stageText.textContent = "1";
+  scoreText.textContent = "0";
+  speedText.textContent = "4";
+
+  message.textContent = "Race started! Avoid the traffic.";
+  startButton.textContent = "RESTART RACE";
+}
+
+function endGame() {
+  running = false;
+  gameOver = true;
+
+  message.textContent =
+    "💥 CRASH! Final score: " + score;
+
+  startButton.textContent = "RACE AGAIN";
+}
+
+function setupControl(button, direction) {
+  button.addEventListener("pointerdown", event => {
+    event.preventDefault();
+
+    if (direction === "left") {
+      leftPressed = true;
+    } else {
+      rightPressed = true;
+    }
+  });
+
+  button.addEventListener("pointerup", () => {
+    leftPressed = false;
+    rightPressed = false;
+  });
+
+  button.addEventListener("pointerleave", () => {
+    leftPressed = false;
+    rightPressed = false;
+  });
+
+  button.addEventListener("pointercancel", () => {
+    leftPressed = false;
+    rightPressed = false;
+  });
+}
+
+setupControl(
+  document.getElementById("left"),
+  "left"
+);
+
+setupControl(
+  document.getElementById("right"),
+  "right"
+);
+
+document.addEventListener("keydown", event => {
+  if (event.key === "ArrowLeft") {
+    leftPressed = true;
+  }
+
+  if (event.key === "ArrowRight") {
+    rightPressed = true;
+  }
+});
+
+document.addEventListener("keyup", event => {
+  if (event.key === "ArrowLeft") {
+    leftPressed = false;
+  }
+
+  if (event.key === "ArrowRight") {
+    rightPressed = false;
+  }
+});
+
+startButton.addEventListener("click", startGame);
+
+// Initial screen
+draw();
+gameLoop();
 </script>
+
 </body>
 </html>
