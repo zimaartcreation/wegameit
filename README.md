@@ -1,2 +1,2 @@
-# wegameit
+# penielgamepuzzle
 game it
